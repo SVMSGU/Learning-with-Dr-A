@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning with Dr. A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caladea:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{
+  --bg:#FBFCFC; --paper:#FFFFFF; --ink:#16202E; --muted:#4F5D6E; --rule:#C9D6DD;
+  --navy:#14294B; --teal:#1F7A8C; --aqua:#E8F4F6; --yellow:#F5C518; --yellow-ink:#14294B;
+  --red:#B8392F; --amber:#9A6B00; --green:#2E7D4F;
+  --red-bg:#FBECEA; --amber-bg:#FDF4DC; --green-bg:#E7F3EC;
+  --serif:"Caladea", Cambria, Georgia, serif;
+  --sans:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1621; --paper:#152030; --ink:#E6ECF2; --muted:#A3B1C0; --rule:#2B3A4D;
+  --navy:#C9D9F0; --teal:#6CC3D2; --aqua:#18303A; --yellow:#F5C518; --yellow-ink:#14294B;
+  --red:#F08B80; --amber:#E7C25C; --green:#7CCB9B;
+  --red-bg:#3A1F1E; --amber-bg:#3A3018; --green-bg:#173225; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1621; --paper:#152030; --ink:#E6ECF2; --muted:#A3B1C0; --rule:#2B3A4D;
+  --navy:#C9D9F0; --teal:#6CC3D2; --aqua:#18303A; --yellow:#F5C518; --yellow-ink:#14294B;
+  --red:#F08B80; --amber:#E7C25C; --green:#7CCB9B;
+  --red-bg:#3A1F1E; --amber-bg:#3A3018; --green-bg:#173225; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.wrap{max-width:62rem;margin:0 auto}
+a{color:var(--teal)}
+h1,h2,h3{font-family:var(--serif);color:var(--navy);text-wrap:balance;line-height:1.2;margin:0}
+h2{font-size:1.75rem}
+h3{font-size:1.2rem}
+p{margin:0}
+.label{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.muted{color:var(--muted)}
+
+/* header */
+header{border-bottom:3px solid var(--navy);padding-block:1.4rem 1rem;display:flex;flex-wrap:wrap;gap:.6rem 2rem;align-items:baseline;justify-content:space-between}
+.brand{font-size:1.6rem;font-weight:700;color:var(--navy)}
+.brand small{display:block;font-family:var(--sans);font-size:.85rem;font-weight:400;color:var(--muted);letter-spacing:0}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;font-family:var(--sans);font-size:.95rem}
+nav a{color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px}
+nav a:hover,nav a:focus-visible{border-bottom-color:var(--yellow);outline:none}
+
+section{padding-block:2.6rem;border-bottom:1px solid var(--rule)}
+section:last-of-type{border-bottom:0}
+.sec-head{display:grid;gap:.4rem;margin-bottom:1.4rem;max-width:44rem}
+
+/* intro */
+.intro{padding-block:2.2rem 2.4rem;display:grid;grid-template-columns:minmax(0,1fr) 16rem;gap:2rem;align-items:start}
+.intro h1{font-size:2.3rem;margin-bottom:.8rem}
+.intro p{max-width:40rem;margin-bottom:.8rem}
+.scale{border:1px solid var(--rule);background:var(--paper);padding:1rem 1.1rem;display:grid;gap:.7rem}
+.scale div{display:grid;gap:.1rem}
+.chip{display:inline-block;font-family:var(--sans);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;padding:.1rem .5rem;border-radius:3px;width:max-content}
+.c-red{background:var(--red-bg);color:var(--red)} .c-yellow{background:var(--amber-bg);color:var(--amber)} .c-green{background:var(--green-bg);color:var(--green)}
+.scale p{font-size:.95rem}
+
+/* chooser */
+.chooser{display:grid;grid-template-columns:18rem minmax(0,1fr);gap:0;border:1px solid var(--rule);background:var(--paper)}
+.situations{display:flex;flex-direction:column;border-right:1px solid var(--rule)}
+.situations button{all:unset;cursor:pointer;padding:.75rem 1rem;border-bottom:1px solid var(--rule);font-family:var(--sans);font-size:1rem;display:flex;gap:.6rem;align-items:center;justify-content:space-between}
+.situations button:last-child{border-bottom:0}
+.situations button[aria-selected="true"]{background:var(--aqua);box-shadow:inset 4px 0 0 var(--navy);font-weight:700}
+.situations button:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+.answer{padding:1.3rem 1.5rem;display:grid;gap:1.1rem;align-content:start;min-width:0}
+.answer .why{font-size:1.05rem}
+.tool{border-top:1px solid var(--rule);padding-top:1rem;display:grid;gap:.35rem}
+.tool:first-of-type{border-top:0;padding-top:0}
+.tool .how{font-size:.97rem}
+.tool .meta{font-family:var(--sans);font-size:.85rem;color:var(--muted)}
+
+/* swaps table */
+.table-scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:36rem;background:var(--paper)}
+th,td{text-align:left;vertical-align:top;padding:.7rem .9rem;border-bottom:1px solid var(--rule)}
+th{font-family:var(--sans);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--navy)}
+td:first-child{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--rule);width:28%}
+
+/* PREP */
+.prep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);background:var(--paper)}
+.step{padding:1.1rem 1.1rem 1.2rem;border-right:1px solid var(--rule);display:grid;gap:.45rem;align-content:start}
+.step:last-child{border-right:0}
+.step .letter{font-size:2.4rem;font-weight:700;line-height:1;color:var(--navy)}
+.step .goal{font-weight:700}
+.step p{font-size:.97rem}
+.strategy{margin-top:1.2rem;background:var(--yellow);color:var(--yellow-ink);padding:.8rem 1rem;font-size:1.02rem}
+.anchors{margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font-family:var(--sans);font-size:.95rem}
+.anchors b{color:var(--navy)}
+
+/* downloads */
+.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.2rem}
+.file{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem 1rem;padding-block:.9rem;border-bottom:1px solid var(--rule);align-items:start}
+.file h3{font-size:1.08rem}
+.file p{grid-column:1;font-size:.95rem;color:var(--muted)}
+.file .use{font-family:var(--sans);font-size:.8rem;color:var(--teal);font-weight:600}
+.dl{grid-row:1 / span 3;grid-column:2;font-family:var(--sans);font-size:.9rem;font-weight:600;cursor:pointer;border:1.5px solid var(--navy);background:transparent;color:var(--navy);padding:.35rem .8rem;border-radius:3px;white-space:nowrap}
+.dl:hover{background:var(--navy);color:var(--paper)}
+.dl:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.dl[disabled]{opacity:.45;cursor:not-allowed}
+select.dl{padding-right:.4rem}
+.group-title{grid-column:1 / -1;margin-top:1.4rem;padding-bottom:.3rem;border-bottom:2px solid var(--navy)}
+.group-title:first-child{margin-top:0}
+.status{font-family:var(--sans);font-size:.9rem;min-height:1.4em;margin-top:.8rem;color:var(--muted)}
+
+/* AI rules + work with me */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.2rem}
+ol.rules{margin:0;padding-left:1.3rem;display:grid;gap:.55rem}
+ul.plain{margin:0;padding-left:1.2rem;display:grid;gap:.5rem}
+.book{border:2px solid var(--navy);padding:1.1rem 1.2rem;display:grid;gap:.6rem;background:var(--paper)}
+.copy{font-family:var(--sans);font-size:.95rem;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.copy code{font-family:var(--sans);background:var(--aqua);padding:.15rem .45rem;user-select:all}
+.copy button{font-family:var(--sans);font-size:.85rem;border:1px solid var(--rule);background:var(--paper);color:var(--ink);padding:.2rem .6rem;cursor:pointer;border-radius:3px}
+
+footer{padding-block:1.6rem 2.4rem;font-family:var(--sans);font-size:.9rem;color:var(--muted);border-top:3px solid var(--navy);display:grid;gap:.4rem}
+
+@media (max-width:760px){
+  body{font-size:17px}
+  .intro{grid-template-columns:1fr}
+  .chooser{grid-template-columns:1fr}
+  .situations{border-right:0;border-bottom:1px solid var(--rule);flex-direction:row;overflow-x:auto}
+  .situations button{border-bottom:0;border-right:1px solid var(--rule);white-space:nowrap}
+  .situations button[aria-selected="true"]{box-shadow:inset 0 -4px 0 var(--navy)}
+  .prep{grid-template-columns:1fr 1fr}
+  .step:nth-child(2){border-right:0}
+  .step:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+  .files,.two{grid-template-columns:1fr}
+}
+@media (max-width:440px){.prep{grid-template-columns:1fr}.step{border-right:0;border-bottom:1px solid var(--rule)}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+
+/* checks */
+.checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;padding-bottom:2.4rem}
+.check{display:grid;gap:.35rem;align-content:start;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-top:4px solid var(--navy);padding:1rem 1.1rem 1.1rem}
+.check:hover,.check:focus-visible{border-top-color:var(--yellow);outline:none;background:var(--aqua)}
+.check h2{font-size:1.3rem}
+.check p{font-size:.95rem;color:var(--muted)}
+.check .go{font-family:var(--sans);font-size:.88rem;font-weight:700;color:var(--teal)}
+a.dl{text-decoration:none;text-align:center}
+/* about */
+.about{display:grid;grid-template-columns:12.5rem minmax(0,1fr);gap:2.2rem;align-items:start;padding-block:2.6rem}
+.photo{width:12.5rem;aspect-ratio:1/1;border-radius:50%;object-fit:cover;border:1px solid var(--rule);background:var(--aqua);display:block}
+.photo-fallback{width:12.5rem;aspect-ratio:1/1;border-radius:50%;border:1px solid var(--rule);background:var(--aqua);display:none;place-items:center;font-size:3rem;font-weight:700;color:var(--navy)}
+.about h1{font-size:2.3rem;margin-bottom:.4rem}
+.about .role{font-family:var(--sans);color:var(--muted);margin-bottom:1.2rem}
+.about p.bio{font-size:1.1rem;max-width:38rem;margin-bottom:1rem}
+@media (max-width:760px){.checks{grid-template-columns:1fr}.about{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">Learning with Dr. A<small>Study tools for SGU School of Veterinary Medicine students</small></div>
+  <nav aria-label="Sections">
+    <a href="#start">Where are you?</a>
+    <a href="#swaps">Better study habits</a>
+    <a href="#prep">Finals</a>
+    <a href="#tools">Tools</a>
+    <a href="#appointments">Appointments</a>
+    <a href="about.html">About Dr. A</a>
+  </nav>
+</header>
+
+<div class="intro">
+  <div>
+    <h1>Hi, I'm Dr. A.</h1>
+    <p>I'm Dr. Renae Azziz, NAVLE Board Review Strategist at SGU School of Veterinary Medicine. This is where I keep the study tools I share with students.</p>
+    <p>Everything here starts with one question: where are you with this lecture? Rate it, pick the tool that matches, and spend your time where it counts. None of these tools are required. Take what fits and leave the rest.</p>
+  </div>
+  <aside class="scale" aria-label="How to rate a lecture">
+    <span class="label">Rate every lecture</span>
+    <div><span class="chip c-green">Green</span><p>I can explain it and apply it to a case.</p></div>
+    <div><span class="chip c-yellow">Yellow</span><p>I can explain some of it, but I'm shaky applying it.</p></div>
+    <div><span class="chip c-red">Red</span><p>I'm lost or can't explain it.</p></div>
+    <p class="muted" style="font-size:.88rem">Not sure? Close your notes and explain it out loud for 60 seconds, then apply it to a case or scenario.</p>
+  </aside>
+</div>
+
+
+<div class="checks" aria-label="Quick checks">
+  <a class="check" href="https://svmsgu.github.io/NAVLE-Mindset-Check/" target="_blank" rel="noopener">
+    <span class="label">Mindset</span><h2>Check my mindset</h2>
+    <p>A quick self-check on how you're approaching your exams.</p><span class="go">Open the Mindset Check</span></a>
+  <a class="check" href="https://svmsgu.github.io/Grade-Check/" target="_blank" rel="noopener">
+    <span class="label">Grade</span><h2>Check my grade</h2>
+    <p>Enter your exam scores. See pass or fail, and what you need on the final.</p><span class="go">Open the Grade Check</span></a>
+  <a class="check" href="#start">
+    <span class="label">Plan</span><h2>Check my plan</h2>
+    <p>Tell me where you are with a lecture. Get the tool that fits.</p><span class="go">Start here</span></a>
+</div>
+
+<section id="start">
+  <div class="sec-head">
+    <span class="label">Start here</span>
+    <h2>Where are you with this lecture?</h2>
+    <p class="muted">Pick the line that sounds like you.</p>
+  </div>
+  <div class="chooser">
+    <div class="situations" role="tablist" aria-label="Where you are" id="situations"></div>
+    <div class="answer" id="answer" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="swaps">
+  <div class="sec-head">
+    <span class="label">Small swaps</span>
+    <h2>Better study habits</h2>
+    <p>You don't need more study time. You need different study time. Rereading and highlighting feel productive but do little for exams. Testing yourself and spacing your review do a lot. Keep your Kahoots and quizzes, and upgrade the rest.</p>
+  </div>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Instead of</th><th>Try this</th></tr></thead>
+      <tbody>
+        <tr><td>Rereading slides</td><td>Brain Dump first: open only the learning objectives and say or write everything you know. Then check the slides and fix only the gaps.</td></tr>
+        <tr><td>Rewatching a whole lecture</td><td>Rewatch only the Panopto clip behind a gap. The Lecture Snapshot gives you timestamps.</td></tr>
+        <tr><td>One quiz, then moving on</td><td>Repeat the Brain Dump on day 1 and day 3. On day 7, take the Explain-It Test.</td></tr>
+        <tr><td>Studying one lecture at a time</td><td>Mix 3 lectures in one session: 1 Red, 1 from your oldest module, 1 recent. Your exam won't tell you which lecture a question comes from.</td></tr>
+        <tr><td>Checking which questions you missed</td><td>Write one line for each miss: didn't know it, misread it, or changed my answer. Each one has a different fix.</td></tr>
+        <tr><td>Looking at diagrams and life cycles</td><td>Draw them from memory, then compare with the slides and explain each step out loud.</td></tr>
+        <tr><td>Pulling all-nighters</td><td>Sleep 7 to 9 hours. Sleep is when memory gets stored, and tired brains misread questions.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="prep">
+  <div class="sec-head">
+    <span class="label">Cumulative finals</span>
+    <h2>The PREP plan</h2>
+    <p>Four steps for the weeks before a cumulative exam. The Check-In and the PREP Calendar are below under Tools.</p>
+  </div>
+  <div class="prep">
+    <div class="step"><span class="letter">P</span><h3>Pinpoint</h3><p class="goal">Know where you stand, lecture by lecture.</p><p>Rate every lecture Green, Yellow or Red without notes. Choose your Top 5 Reds. The rest go on deck.</p></div>
+    <div class="step"><span class="letter">R</span><h3>Rebuild</h3><p class="goal">Rebuild your Reds, five at a time.</p><p>Brain Dump, check with Socratic Review or the slides, fix only the gaps. Repeat on days 1 and 3. Day 7 is the Explain-It Test.</p></div>
+    <div class="step"><span class="letter">E</span><h3>Expand</h3><p class="goal">Mix it the way the exam does.</p><p>Pick 3 lectures: 1 Red, 1 from your oldest module, 1 recent. Answer questions from all 3, shuffled, in one sitting.</p></div>
+    <div class="step"><span class="letter">P</span><h3>Perform</h3><p class="goal">Practice under exam conditions, then rest.</p><p>One timed practice exam across all modules. Last 2 days: misses only, no new material, and sleep.</p></div>
+  </div>
+  <p class="strategy"><b>The strategy:</b> five at a time, Reds first, then Yellows. A repeat with no gaps? The next one on deck starts.</p>
+  <div class="anchors">
+    <span><b>Expand:</b> the day after your last module exam</span>
+    <span><b>Timed exam:</b> 3 days before finals</span>
+    <span><b>Rest:</b> the 2 days before finals</span>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="sec-head">
+    <span class="label">Downloads</span>
+    <h2>Tools</h2>
+    <p class="muted">Prompts work in any AI tool that reads uploaded files. Upload the prompt file with your lecture slides.</p>
+    <p><b>Study tool only. Always cite any AI-generated content used in graded work.</b></p>
+  </div>
+  <div class="files" id="files"></div>
+  </section>
+
+<section id="appointments">
+  <div class="two">
+    <div>
+      <div class="sec-head">
+        <span class="label">Using AI well</span>
+        <h2>Six ground rules</h2>
+      </div>
+      <ol class="rules">
+        <li>Upload your own lecture slides, and tell it to use only those.</li>
+        <li>Keep your notes closed. The point is to find out what you know.</li>
+        <li>Commit to an answer before you read the feedback.</li>
+        <li>Check anything it flags against your slides. AI makes mistakes.</li>
+        <li>Go to class. These tools support your learning. They don't replace your lecturers.</li>
+        <li>Use AI as a study tool only. Always cite any AI-generated content used in graded work.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="sec-head">
+        <span class="label">One-on-one</span>
+        <h2>Work with me</h2>
+      </div>
+      <div class="book">
+        <p>Some tools I only use in appointments, so we can fit them to you:</p>
+        <ul class="plain">
+          <li>Board-style question decks built from your lectures</li>
+          <li>The Note Grid for taking notes in class</li>
+          <li>Keep It Green flashcards for your strongest lectures</li>
+          <li>Reviewing your missed questions with you</li>
+        </ul>
+        <p><b>More than 10 Reds on deck, or half a module Red?</b> Book a Learning Strategist appointment through Insight.</p>
+        <div class="copy"><code id="email">razziz@sgu.edu</code><button type="button" id="copyEmail">Copy email</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span><b>Study tool only. Always cite any AI-generated content used in graded work.</b></span>
+  <span>Study tools by Dr. Renae Azziz, NAVLE Board Review Strategist, SGU School of Veterinary Medicine</span>
+  <span>These tools support your learning. Connecting with faculty is always encouraged, and none of this replaces attending class.</span>
+</footer>
+</div>
+
+<script>
+const TOOLS = {
+  modes:   {name:"PREP Study Modes", file:"files/PREP_Study_Modes.pdf", use:"Run Socratic, Run Mixed, Run Exam",
+            desc:"One file, three modes. Upload it with your slides and type the mode you want."},
+  feyn:    {name:"Feynman Review", file:"files/Feynman_Review_Prompt.pdf", use:"Yellow lectures",
+            desc:"You explain the concept. The AI asks \"why?\" wherever you're vague and checks you against your slides."},
+  snap:    {name:"Lecture Snapshot", file:"files/Lecture_Snapshot_Prompt.pdf", use:"Missed class or got lost",
+            desc:"The testable facts by learning outcome, from the slides and Panopto transcript, with the minutes to rewatch."},
+  pod:     {name:"Big Picture Podcast", file:"files/Big_Picture_Podcast_Prompt.pdf", use:"Red lectures, in NotebookLM",
+            desc:"A 15 to 20 minute two-host audio review that explains the lecture and connects the concepts."},
+  podfw:   {name:"Big Picture Podcast Framework", file:"files/Big_Picture_Podcast_Framework.pdf", use:"Add as a NotebookLM source",
+            desc:"Upload this with your slides every time you make an episode."},
+  clin:    {name:"Clinical Decisions Audio Framework", file:"files/Clinical_Decisions_Audio_Framework.pdf", use:"Yellow lectures, in NotebookLM",
+            desc:"Audio review with a case after each learning outcome. It pauses so you can answer out loud."},
+  cal:     {name:"PREP Calendar", file:"files/My_PREP_Calendar.pdf", use:"Finals planning",
+            desc:"Your Top 5 Reds, their repeat dates, and your three weeks on one page. Want a version you can type into? Email Dr. A for the Word file."},
+  calex:   {name:"PREP Calendar: Jordan's example", file:"files/My_PREP_Calendar_EXAMPLE_Jordan.pdf", use:"Finals planning",
+            desc:"A filled-in calendar so you can see what yours should look like."},
+  checkin: {name:"Lecture Check-In", use:"Pinpoint, one file per term",
+            desc:"Rate every lecture this term in Excel. It builds your Top 5 Reds for you. Email Dr. A for your term's file.", term:true}
+};
+const TERMS = [
+  ["Term 1","files/Term_1_Lecture_Check-In.xlsx"],["Term 2","files/Term_2_Lecture_Check-In.xlsx"],
+  ["Term 3","files/Term_3_Lecture_Check-In.xlsx"],["Term 4","files/Term_4_Lecture_Check-In.xlsx"],
+  ["Term 5","files/Term_5_Lecture_Check-In.xlsx"],["Term 5 Parallel","files/Term_5_Parallel_Course_Check-In.xlsx"],
+  ["Term 6","files/Term_6_Course_Check-In.xlsx"]
+];
+
+const SITUATIONS = [
+  {id:"missed", label:"I missed class", chip:null,
+   why:"Catch up from the source, then rate the lecture.",
+   tools:[["snap","Upload the slides and the Panopto transcript for one lecture. Rewatch the minutes it points you to."]]},
+  {id:"lost", label:"I'm lost on this lecture", chip:"red",
+   why:"Rebuild the big picture first, then test what you can explain.",
+   tools:[["pod","Listen after class or after Panopto, as a refresher."],
+          ["modes","Do a Brain Dump from the learning objectives, then type Run Socratic. It asks one question at a time and gives hints instead of answers."]]},
+  {id:"sortof", label:"I sort of get it", chip:"yellow",
+   why:"You know some of it. Now explain it and apply it.",
+   tools:[["feyn","Explain the lecture in plain language. Wherever you get stuck is what to review."],
+          ["clin","Hear a case after each learning outcome and answer it out loud."]]},
+  {id:"mix", label:"I want to mix lectures", chip:null,
+   why:"Your exam won't tell you which lecture a question comes from.",
+   tools:[["modes","Upload 3 lectures and type Run Mixed: 12 shuffled questions with feedback on every option. Type More for another round."]]},
+  {id:"exam", label:"My exam is coming", chip:null,
+   why:"Plan the weeks, then practice under exam conditions.",
+   tools:[["checkin","Rate every lecture and find your Top 5 Reds."],
+          ["cal","Put the four PREP steps on your calendar."],
+          ["modes","Upload 4 or 5 lectures and type Run Exam: 40 questions in sets of 10, no feedback until the end."]]},
+  {id:"know", label:"I know this lecture", chip:"green",
+   why:"Prove it once, then spend your time on your Reds.",
+   tools:[["modes","Close your notes and explain it for 60 seconds, then apply it to a case. Pass, and it stays Green. Keep it in your Run Mixed sets so it stays strong."]]}
+];
+
+
+function chipHTML(c){ return c ? `<span class="chip c-${c}">${c[0].toUpperCase()+c.slice(1)}</span>` : ""; }
+
+function renderSituations(){
+  const box = document.getElementById("situations");
+  SITUATIONS.forEach((s,i)=>{
+    const b = document.createElement("button");
+    b.type="button"; b.id="sit-"+s.id; b.setAttribute("role","tab");
+    b.innerHTML = `<span>${s.label}</span>${chipHTML(s.chip)}`;
+    b.addEventListener("click",()=>select(s.id));
+    b.addEventListener("keydown",e=>{
+      if(e.key!=="ArrowDown"&&e.key!=="ArrowUp"&&e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;
+      e.preventDefault(); const d=(e.key==="ArrowDown"||e.key==="ArrowRight")?1:-1;
+      const n=SITUATIONS[(i+d+SITUATIONS.length)%SITUATIONS.length]; select(n.id); document.getElementById("sit-"+n.id).focus();
+    });
+    box.appendChild(b);
+  });
+}
+function select(id){
+  const s = SITUATIONS.find(x=>x.id===id) || SITUATIONS[1];
+  document.querySelectorAll(".situations button").forEach(b=>{
+    const on = b.id==="sit-"+s.id; b.setAttribute("aria-selected",on); b.tabIndex = on?0:-1;
+  });
+  const a = document.getElementById("answer");
+  a.innerHTML = `<p class="why">${s.why}</p>` + s.tools.map(([k,how])=>{
+    const t=TOOLS[k];
+    return `<div class="tool"><h3>${t.name}</h3><p class="how">${how}</p><span class="meta">${t.use}. <a href="#tools" data-jump="${k}">Get the file</a></span></div>`;
+  }).join("");
+  try{ localStorage.setItem("lwda-sit", s.id); }catch(e){}
+}
+
+function renderFiles(){
+  const box = document.getElementById("files");
+  const groups = [
+    ["For any lecture", ["modes","feyn","snap"]],
+    ["Audio reviews (NotebookLM)", ["pod","podfw","clin"]],
+    ["For finals", ["checkin","cal","calex"]]
+  ];
+  groups.forEach(([title,keys])=>{
+    const h = document.createElement("h3"); h.className="group-title"; h.textContent=title; box.appendChild(h);
+    if(keys.length%2) {} // grid handles odd counts
+    keys.forEach(k=>{
+      const t=TOOLS[k];
+      const d=document.createElement("div"); d.className="file"; d.id="file-"+k;
+      let control;
+      if(t.term){
+        control = `<span class="dl" style="border-style:dashed;cursor:default" aria-hidden="true">By email</span>`;
+      } else {
+        control = `<a class="dl" href="${t.file}" download>Download</a>`;
+      }
+      d.innerHTML = `<h3>${t.name}</h3>${control}<p>${t.desc}</p><span class="use">${t.use}</span>` +
+        "";
+      box.appendChild(d);
+    });
+  });
+}
+
+document.addEventListener("click",e=>{
+  const j=e.target.closest("[data-jump]"); if(!j) return;
+  const el=document.getElementById("file-"+j.dataset.jump);
+  if(el){ e.preventDefault(); el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"center"}); }
+});
+document.getElementById("copyEmail").addEventListener("click",async e=>{
+  const btn=e.currentTarget;
+  try{ await navigator.clipboard.writeText("razziz@sgu.edu"); btn.textContent="Copied"; }
+  catch(err){ const r=document.createRange(); r.selectNodeContents(document.getElementById("email")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent="Selected. Press Ctrl+C"; }
+});
+
+renderSituations(); renderFiles();
+let start="lost"; try{ start = localStorage.getItem("lwda-sit") || "lost"; }catch(e){}
+select(start);
+
+</script>
+</body>
+</html>
