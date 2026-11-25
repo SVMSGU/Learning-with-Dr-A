@@ -182,13 +182,13 @@ a.dl{text-decoration:none;text-align:center}
 
 
 <div class="checks" aria-label="Quick checks">
-  <a class="check" href="https://svmsgu.github.io/NAVLE-Mindset-Check/" target="_blank" rel="noopener">
+  <a class="check" href="https://svmsgu.github.io/NAVLE-Mindset-Check/" data-goatcounter-click="card-mindset" target="_blank" rel="noopener">
     <span class="label">Mindset</span><h2>Check my mindset</h2>
     <p>A quick self-check on how you're approaching your exams.</p><span class="go">Open the Mindset Check</span></a>
-  <a class="check" href="https://svmsgu.github.io/Grade-Check/" target="_blank" rel="noopener">
+  <a class="check" href="https://svmsgu.github.io/Grade-Check/" data-goatcounter-click="card-grade" target="_blank" rel="noopener">
     <span class="label">Grade</span><h2>Check my grade</h2>
     <p>Enter your exam scores. See pass or fail, and what you need on the final.</p><span class="go">Open the Grade Check</span></a>
-  <a class="check" href="#start">
+  <a class="check" href="#start" data-goatcounter-click="card-plan">
     <span class="label">Plan</span><h2>Check my plan</h2>
     <p>Tell me where you are with a lecture. Get the tool that fits.</p><span class="go">Start here</span></a>
 </div>
@@ -401,7 +401,7 @@ function renderFiles(){
       if(t.term){
         control = `<span class="dl" style="border-style:dashed;cursor:default" aria-hidden="true">By email</span>`;
       } else {
-        control = `<a class="dl" href="${t.file}" download>Download</a>`;
+        control = `<a class="dl" href="${t.file}" download data-goatcounter-click="download-${k}" data-goatcounter-title="Download: ${t.name}">Download</a>`;
       }
       d.innerHTML = `<h3>${t.name}</h3>${control}<p>${t.desc}</p><span class="use">${t.use}</span>` +
         "";
@@ -426,5 +426,6 @@ let start="lost"; try{ start = localStorage.getItem("lwda-sit") || "lost"; }catc
 select(start);
 
 </script>
+<script data-goatcounter="https://learningwithdra.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
