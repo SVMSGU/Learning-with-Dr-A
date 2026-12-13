@@ -79,7 +79,7 @@ section:last-of-type{border-bottom:0}
 table{border-collapse:collapse;width:100%;min-width:36rem;background:var(--paper)}
 th,td{text-align:left;vertical-align:top;padding:.7rem .9rem;border-bottom:1px solid var(--rule)}
 th{font-family:var(--sans);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:2px solid var(--navy)}
-td:first-child{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--rule);width:28%}
+td:first-child{color:var(--ink);font-weight:700;width:28%}
 
 /* PREP */
 .prep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);background:var(--paper)}
@@ -203,6 +203,19 @@ ol.setup{margin:0 0 1.6rem;padding-left:1.3rem;display:grid;gap:.6rem;max-width:
 .ms-arrow{display:grid;place-items:center}.ms-arrow svg{width:2.2rem}
 .ms-credit{font-size:.85rem;margin-top:.5rem}
 @media (max-width:760px){.mindset{grid-template-columns:1fr}.ms-arrow svg{transform:rotate(90deg)}}
+.setup-dl{display:inline-block;margin-top:.5rem}
+/* 1-3-7 strip, styled like the PREP slide */
+.days-strip{background:#172A4D;border-radius:6px;padding:.8rem .9rem .9rem;margin-bottom:1.6rem;max-width:36rem}
+.ds-title{color:#FFFFFF;font-size:1.02rem;font-weight:700;margin-bottom:.6rem}
+.ds-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.ds-card{background:#FFFFFF;border-radius:5px;padding:.6rem .5rem;display:grid;justify-items:center;text-align:center;gap:.2rem;color:#16202E}
+.ds-num{font-size:2rem;font-weight:700;line-height:1}
+.ds-teal{color:#1F7A8C}.ds-red{color:#B8392F}
+.ds-day{font-size:.98rem;font-weight:700;color:#14294B}
+.ds-what{font-size:.82rem;line-height:1.35}
+@media (max-width:520px){.ds-row{grid-template-columns:1fr}.ds-card{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:.9rem}.ds-num{grid-row:1 / span 2;font-size:1.8rem}}
+.days-inline{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;margin-bottom:1.4rem}
+.days-inline .days{margin-top:0}
 /* tabs */
 header .brand{text-decoration:none}
 nav a[aria-current="page"]{border-bottom-color:var(--navy);font-weight:700}
@@ -299,7 +312,7 @@ nav a[aria-current="page"]{border-bottom-color:var(--navy);font-weight:700}
   <circle cx="135" cy="75" r="5" style="fill:var(--yellow)"/>
 </svg></div></div>
   <ol class="setup">
-    <li><b>Download the Lecture Check-In.</b> Keep this one file for the whole program. Open your term's tab. Your modules are already listed.</li>
+    <li><b><a href="files/Lecture_Check-In_All_Terms.xlsx" download data-goatcounter-click="setup-checkin">Download the Lecture Check-In</a>.</b> Keep this one file for the whole program. Open your term's tab. Your modules are already listed.<br><a class="dl setup-dl" href="files/Lecture_Check-In_All_Terms.xlsx" download data-goatcounter-click="setup-checkin-btn">Download the Lecture Check-In (Excel)</a></li>
     <li><b>Add lectures as you go.</b> Each week, type that week's lecture titles and rate each one Green, Yellow or Red.</li>
     <li><b>Put review on your calendar.</b> Pick a regular time each week for your Reds. Short and often beats long and rare.</li>
   </ol>
@@ -314,19 +327,13 @@ nav a[aria-current="page"]{border-bottom-color:var(--navy);font-weight:700}
 </div>
 <div class="panel" id="p-week" hidden>
 <section id="start">
-  <div class="tab-head"><div class="sec-head">
+  <div class="days-inline"><span class="label">Review every Red on</span>
+    <div class="days"><span>Day 1</span><span>Day 3</span><span>Day 7: Explain-It Test</span></div></div>
+  <div class="sec-head">
     <span class="label">Every week</span>
     <h2>Where are you with this lecture?</h2>
     <p class="muted">Pick the line that sounds like you.</p>
-  </div><div class="art"><svg viewBox="0 0 200 160" aria-hidden="true">
-  <path d="M100 26 A54 54 0 1 1 46 80" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
-  <path d="M46 80 l-9 -12 M46 80 l12 -8" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
-  <circle cx="100" cy="26" r="15" style="fill:var(--red-bg)" stroke="var(--red)" stroke-width="3"/>
-  <circle cx="154" cy="80" r="15" style="fill:var(--amber-bg)" stroke="var(--amber)" stroke-width="3"/>
-  <circle cx="100" cy="134" r="15" style="fill:var(--green-bg)" stroke="var(--green)" stroke-width="3"/>
-  <g font-family="Source Sans 3, Segoe UI, sans-serif" font-weight="700" font-size="16" text-anchor="middle">
-   <text x="100" y="32" style="fill:var(--red)">1</text><text x="154" y="86" style="fill:var(--amber)">3</text><text x="100" y="140" style="fill:var(--green)">7</text></g>
-</svg></div></div>
+  </div>
   <div class="chooser">
     <div class="situations" role="tablist" aria-label="Where you are" id="situations"></div>
     <div class="answer" id="answer" role="tabpanel" aria-live="polite"></div>
@@ -403,16 +410,11 @@ nav a[aria-current="page"]{border-bottom-color:var(--navy);font-weight:700}
 </div>
 <div class="panel" id="p-hard" hidden>
 <section id="hard">
-  <div class="tab-head"><div class="sec-head">
+  <div class="sec-head">
     <span class="label">When it gets hard</span>
     <h2>What to tell yourself, and what to do next</h2>
     <p class="muted">Every student hits these moments. Here is one thing to say and one thing to do.</p>
-  </div><div class="art"><svg viewBox="0 0 200 160" aria-hidden="true">
-  <circle cx="150" cy="40" r="16" style="fill:var(--yellow)" stroke="var(--navy)" stroke-width="2.5"/>
-  <path d="M20 140 L80 62 L108 96 L130 72 L184 140 Z" style="fill:var(--aqua)" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M40 140 C70 126 64 110 92 104 C112 100 108 88 124 84" fill="none" stroke="var(--teal)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
-  <path d="M124 84 v-22 l16 6 l-16 6" style="fill:var(--green)" stroke="var(--navy)" stroke-width="2.5" stroke-linejoin="round"/>
-</svg></div></div>
+  </div>
   <div class="hard">
     <div class="moment"><h3>After you miss a question</h3><p class="say">"That shows me what to review next."</p><p class="do"><b>Then do</b>Write the miss in the Notes column of your Lecture Check-In.</p></div>
     <div class="moment"><h3>After a low exam score</h3><p class="say">"This is information, not a verdict."</p><p class="do">Keep a growth mindset, not a fixed one. One score shows where you are right now.</p><p class="do"><b>Then do</b>Book a Learning Strategist appointment <a href="https://sgu-insight.symplicity.com/" target="_blank" rel="noopener" data-goatcounter-click="insight">through Insight</a> to plan your next exam.</p></div>
@@ -619,6 +621,7 @@ function show(hash, focusTarget){
   let panel = target ? (target.classList.contains("panel") ? target : target.closest(".panel")) : null;
   if (!panel) { panel = document.getElementById("home"); target = panel; }
   panels.forEach(p => p.hidden = (p !== panel));
+  document.getElementById("banner").hidden = !(panel.id === "home" || panel.id === "p-week");
   navLinks.forEach(a => {
     const t = document.getElementById(a.getAttribute("href").slice(1));
     const on = t && (t === panel || t.closest(".panel") === panel);
