@@ -149,6 +149,46 @@ a.dl{text-decoration:none;text-align:center}
 .about .role{font-family:var(--sans);color:var(--muted);margin-bottom:1.2rem}
 .about p.bio{font-size:1.1rem;max-width:38rem;margin-bottom:1rem}
 @media (max-width:760px){.checks{grid-template-columns:1fr}.about{grid-template-columns:1fr}}
+[hidden]{display:none!important}
+/* term banner */
+.banner{display:flex;flex-wrap:wrap;gap:.3rem 1rem;align-items:baseline;background:var(--yellow);color:var(--yellow-ink);padding:.8rem 1.1rem;margin-top:1.4rem}
+.banner .label{color:var(--yellow-ink)}
+.banner p{font-size:1.05rem;font-weight:700}
+.checks.two-up{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* setup + rhythm */
+ol.setup{margin:0 0 1.6rem;padding-left:1.3rem;display:grid;gap:.6rem;max-width:44rem}
+.rhythm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--rule);background:var(--paper)}
+.rhythm .step{border-right:1px solid var(--rule)}
+.rhythm .step:last-child{border-right:0}
+.days{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.2rem}
+.days span{font-family:var(--sans);font-size:.82rem;font-weight:700;border:1.5px solid var(--navy);color:var(--navy);padding:.05rem .5rem;border-radius:3px}
+/* after an exam */
+.after{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.2rem}
+.after .item{padding-block:.9rem;border-bottom:1px solid var(--rule);display:grid;gap:.3rem}
+.after .when{font-family:var(--sans);font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+/* when it gets hard */
+.hard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);background:var(--paper)}
+.moment{padding:1.1rem;border-right:1px solid var(--rule);display:grid;gap:.5rem;align-content:start}
+.moment:last-child{border-right:0}
+.moment .say{font-size:1.08rem;font-style:italic;color:var(--navy)}
+.moment .do{font-size:.95rem}
+.moment .do b{font-family:var(--sans);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);display:block}
+.support{margin-top:1rem;font-size:.97rem;max-width:44rem}
+/* finals: locked state */
+.locked{border:1.5px dashed var(--rule);background:var(--paper);padding:1.2rem 1.3rem;display:grid;gap:.4rem;max-width:44rem}
+.locked .opens{font-family:var(--sans);font-weight:700;color:var(--navy);font-size:1.05rem}
+.finals-tools{margin-top:1.6rem}
+.grade-card{margin-top:1.4rem;max-width:30rem}
+@media (max-width:760px){
+  .checks.two-up,.after{grid-template-columns:1fr}
+  .rhythm{grid-template-columns:1fr}
+  .rhythm .step{border-right:0;border-bottom:1px solid var(--rule)}
+  .rhythm .step:last-child{border-bottom:0}
+  .hard{grid-template-columns:1fr 1fr}
+  .moment:nth-child(2){border-right:0}
+  .moment:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+}
+@media (max-width:440px){.hard{grid-template-columns:1fr}.moment{border-right:0;border-bottom:1px solid var(--rule)}.moment:last-child{border-bottom:0}}
 </style>
 </head>
 <body>
@@ -156,19 +196,25 @@ a.dl{text-decoration:none;text-align:center}
 <header>
   <div class="brand">Learning with Dr. A<small>Study tools for SGU School of Veterinary Medicine students</small></div>
   <nav aria-label="Sections">
-    <a href="#start">Where are you?</a>
-    <a href="#swaps">Better study habits</a>
-    <a href="#prep">Finals</a>
-    <a href="#tools">Tools</a>
+    <a href="#setup">Start of term</a>
+    <a href="#start">Every week</a>
+    <a href="#after-exam">After an exam</a>
+    <a href="#hard">When it gets hard</a>
+    <a href="#finals">Finals</a>
     <a href="#appointments">Appointments</a>
     <a href="about.html">About Dr. A</a>
   </nav>
 </header>
 
+<div class="banner" id="banner" role="status">
+  <span class="label">This week, focus on</span>
+  <p id="bannerText">Rate this week's lectures, then review your Reds on days 1, 3 and 7.</p>
+</div>
+
 <div class="intro">
   <div>
     <h1>Hi, I'm Dr. A.</h1>
-    <p>I'm Dr. Renae Azziz, NAVLE Board Review Strategist at SGU School of Veterinary Medicine. This is where I keep the study tools I share with students.</p>
+    <p>I'm Dr. Renae Azziz, NAVLE Board Review Strategist at SGU School of Veterinary Medicine. This is where I keep the study tools I share with students, from the first week of the term to finals.</p>
     <p>Everything here starts with one question: where are you with this lecture? Rate it, pick the tool that matches, and spend your time where it counts. None of these tools are required. Take what fits and leave the rest.</p>
   </div>
   <aside class="scale" aria-label="How to rate a lecture">
@@ -180,22 +226,37 @@ a.dl{text-decoration:none;text-align:center}
   </aside>
 </div>
 
-
-<div class="checks" aria-label="Quick checks">
-  <a class="check" href="https://svmsgu.github.io/NAVLE-Mindset-Check/" data-goatcounter-click="card-mindset" target="_blank" rel="noopener">
-    <span class="label">Mindset</span><h2>Check my mindset</h2>
-    <p>A quick self-check on how you're approaching your exams.</p><span class="go">Open the Mindset Check</span></a>
-  <a class="check" href="https://svmsgu.github.io/Grade-Check/" data-goatcounter-click="card-grade" target="_blank" rel="noopener">
-    <span class="label">Grade</span><h2>Check my grade</h2>
-    <p>Enter your exam scores. See pass or fail, and what you need on the final.</p><span class="go">Open the Grade Check</span></a>
+<div class="checks two-up" id="cards" aria-label="Quick links">
+  <a class="check" href="files/PREP_Lecture_Check-In_All_Terms.xlsx" download data-goatcounter-click="card-track">
+    <span class="label">Track</span><h2>Track my lectures</h2>
+    <p>One Excel file for every term. Rate each lecture as you go, and see your Reds by module.</p><span class="go">Download the Lecture Check-In</span></a>
   <a class="check" href="#start" data-goatcounter-click="card-plan">
     <span class="label">Plan</span><h2>Check my plan</h2>
     <p>Tell me where you are with a lecture. Get the tool that fits.</p><span class="go">Start here</span></a>
 </div>
 
+<section id="setup">
+  <div class="sec-head">
+    <span class="label">Start of term</span>
+    <h2>Set up your term in 15 minutes</h2>
+  </div>
+  <ol class="setup">
+    <li><b>Download the Lecture Check-In.</b> Keep this one file for the whole program. Open your term's tab. Your modules are already listed.</li>
+    <li><b>Add lectures as you go.</b> Each week, type that week's lecture titles and rate each one Green, Yellow or Red.</li>
+    <li><b>Put review on your calendar.</b> Pick a regular time each week for your Reds. Short and often beats long and rare.</li>
+  </ol>
+  <h3 style="margin-bottom:.8rem">Your weekly rhythm</h3>
+  <div class="rhythm">
+    <div class="step"><span class="letter">1</span><h3>Learn</h3><p>Go to class. Take notes on what the lecturer stresses, not every word on the slide.</p></div>
+    <div class="step"><span class="letter">2</span><h3>Rate</h3><p>The same week, close your notes and rate each lecture in your Check-In. Be honest. A Red now is easier to fix than a surprise on exam day.</p></div>
+    <div class="step"><span class="letter">3</span><h3>Review</h3><p>Brain Dump each Red from the learning objectives, check it, and fix only the gaps. Repeat on schedule:</p>
+      <div class="days"><span>Day 1</span><span>Day 3</span><span>Day 7: Explain-It Test</span></div></div>
+  </div>
+</section>
+
 <section id="start">
   <div class="sec-head">
-    <span class="label">Start here</span>
+    <span class="label">Every week</span>
     <h2>Where are you with this lecture?</h2>
     <p class="muted">Pick the line that sounds like you.</p>
   </div>
@@ -207,7 +268,7 @@ a.dl{text-decoration:none;text-align:center}
 
 <section id="swaps">
   <div class="sec-head">
-    <span class="label">Small swaps</span>
+    <span class="label">Every week</span>
     <h2>Better study habits</h2>
     <p>You don't need more study time. You need different study time. Rereading and highlighting feel productive but do little for exams. Testing yourself and spacing your review do a lot. Keep your Kahoots and quizzes, and upgrade the rest.</p>
   </div>
@@ -227,35 +288,74 @@ a.dl{text-decoration:none;text-align:center}
   </div>
 </section>
 
-<section id="prep">
-  <div class="sec-head">
-    <span class="label">Cumulative finals</span>
-    <h2>The PREP plan</h2>
-    <p>Four steps for the weeks before a cumulative exam. The Check-In and the PREP Calendar are below under Tools.</p>
-  </div>
-  <div class="prep">
-    <div class="step"><span class="letter">P</span><h3>Pinpoint</h3><p class="goal">Know where you stand, lecture by lecture.</p><p>Rate every lecture Green, Yellow or Red without notes. Choose your Top 5 Reds. The rest go on deck.</p></div>
-    <div class="step"><span class="letter">R</span><h3>Rebuild</h3><p class="goal">Rebuild your Reds, five at a time.</p><p>Brain Dump, check with Socratic Review or the slides, fix only the gaps. Repeat on days 1 and 3. Day 7 is the Explain-It Test.</p></div>
-    <div class="step"><span class="letter">E</span><h3>Expand</h3><p class="goal">Mix it the way the exam does.</p><p>Pick 3 lectures: 1 Red, 1 from your oldest module, 1 recent. Answer questions from all 3, shuffled, in one sitting.</p></div>
-    <div class="step"><span class="letter">P</span><h3>Perform</h3><p class="goal">Practice under exam conditions, then rest.</p><p>One timed practice exam across all modules. Last 2 days: misses only, no new material, and sleep.</p></div>
-  </div>
-  <p class="strategy"><b>The strategy:</b> five at a time, Reds first, then Yellows. A repeat with no gaps? The next one on deck starts.</p>
-  <div class="anchors">
-    <span><b>Expand:</b> the day after your last module exam</span>
-    <span><b>Timed exam:</b> 3 days before finals</span>
-    <span><b>Rest:</b> the 2 days before finals</span>
-  </div>
-</section>
-
 <section id="tools">
   <div class="sec-head">
-    <span class="label">Downloads</span>
-    <h2>Tools</h2>
+    <span class="label">Every week</span>
+    <h2>Study tools</h2>
     <p class="muted">Prompts work in any AI tool that reads uploaded files. Upload the prompt file with your lecture slides.</p>
     <p><b>Study tool only. Always cite any AI-generated content used in graded work.</b></p>
   </div>
   <div class="files" id="files"></div>
-  </section>
+</section>
+
+<section id="after-exam">
+  <div class="sec-head">
+    <span class="label">After each modular exam</span>
+    <h2>Turn your score into a plan</h2>
+    <p>Your score tells you where you are. What you do in the next week decides what happens on the final.</p>
+  </div>
+  <div class="after">
+    <div class="item"><span class="when">Within 2 days</span><h3>Sort your misses</h3><p>Write one line for each miss: didn't know it, misread it, or changed my answer. Didn't know it means review. Misread it means slow down. Changed my answer means trust your first read more.</p></div>
+    <div class="item"><span class="when">Within 2 days</span><h3>Update your Check-In</h3><p>Any lecture behind a "didn't know it" miss goes Red or Yellow, whatever you rated it before.</p></div>
+    <div class="item"><span class="when">That week</span><h3>Mix it up</h3><p>Pick 3 lectures: 1 new Red, 1 from your oldest module, 1 recent. Upload them with PREP Study Modes and type Run Mixed.</p></div>
+    <div class="item"><span class="when">Anytime</span><h3>Connect with a Learning Strategist</h3><p>Need support making a plan for your next exam? Book a Learning Strategist appointment <a href="https://sgu-insight.symplicity.com/" target="_blank" rel="noopener" data-goatcounter-click="insight">through Insight</a>.</p></div>
+  </div>
+</section>
+
+<section id="hard">
+  <div class="sec-head">
+    <span class="label">When it gets hard</span>
+    <h2>What to tell yourself, and what to do next</h2>
+    <p class="muted">Every student hits these moments. Here is one thing to say and one thing to do.</p>
+  </div>
+  <div class="hard">
+    <div class="moment"><h3>After you miss a question</h3><p class="say">"That shows me what to review next."</p><p class="do"><b>Then do</b>Write the miss in the Notes column of your Check-In.</p></div>
+    <div class="moment"><h3>After a low exam score</h3><p class="say">"This is information, not a verdict."</p><p class="do"><b>Then do</b>Book a Learning Strategist appointment <a href="https://sgu-insight.symplicity.com/" target="_blank" rel="noopener" data-goatcounter-click="insight">through Insight</a> to plan your next exam.</p></div>
+    <div class="moment"><h3>When you fall behind</h3><p class="say">"I only need my next five."</p><p class="do"><b>Then do</b>Pick five Reds. Not everything. Just five.</p></div>
+    <div class="moment"><h3>The night before an exam</h3><p class="say">"I've prepared for what I can control."</p><p class="do"><b>Then do</b>Review a few Greens, then sleep.</p></div>
+  </div>
+  <p class="support">If stress is affecting your sleep, your health or your daily life, please don't wait. Book a Learning Strategist appointment, or reach out to SGU's wellness and counseling services.</p>
+</section>
+
+<section id="finals">
+  <div class="sec-head">
+    <span class="label">Finals season</span>
+    <h2>The PREP plan</h2>
+    <p>Four steps for the last four weeks before a cumulative exam.</p>
+  </div>
+  <div class="locked" id="finalsLocked">
+    <span class="opens" id="opensText">Opens about 4 weeks before finals</span>
+    <p>PREP, the PREP Calendar, Exam Mode and the Grade Check will be here. Until then, keep rating your lectures and reviewing your Reds. That is the best finals prep there is.</p>
+  </div>
+  <div id="finalsOpen" hidden>
+    <div class="prep">
+      <div class="step"><span class="letter">P</span><h3>Pinpoint</h3><p class="goal">Know where you stand, lecture by lecture.</p><p>Rate every lecture Green, Yellow or Red without notes. Choose your Top 5 Reds. The rest go on deck.</p></div>
+      <div class="step"><span class="letter">R</span><h3>Rebuild</h3><p class="goal">Rebuild your Reds, five at a time.</p><p>Brain Dump, check with Socratic Review or the slides, fix only the gaps. Repeat on days 1 and 3. Day 7 is the Explain-It Test.</p></div>
+      <div class="step"><span class="letter">E</span><h3>Expand</h3><p class="goal">Mix it the way the exam does.</p><p>Pick 3 lectures: 1 Red, 1 from your oldest module, 1 recent. Answer questions from all 3, shuffled, in one sitting.</p></div>
+      <div class="step"><span class="letter">P</span><h3>Perform</h3><p class="goal">Practice under exam conditions, then rest.</p><p>One timed practice exam across all modules with Run Exam. Last 2 days: misses only, no new material, and sleep.</p></div>
+    </div>
+    <p class="strategy"><b>The strategy:</b> five at a time, Reds first, then Yellows. A repeat with no gaps? The next one on deck starts.</p>
+    <div class="anchors">
+      <span><b>Expand:</b> the day after your last module exam</span>
+      <span><b>Timed exam:</b> 3 days before finals</span>
+      <span><b>Rest:</b> the 2 days before finals</span>
+    </div>
+    <div class="files finals-tools" id="finalsFiles"></div>
+    <a class="check grade-card" href="https://svmsgu.github.io/Grade-Check/" data-goatcounter-click="card-grade" target="_blank" rel="noopener">
+      <span class="label">Grade</span><h2>Check my grade</h2>
+      <p>Enter your modular exam scores. See what you need on the final to pass.</p><span class="go">Open the Grade Check</span></a>
+  </div>
+</section>
 
 <section id="appointments">
   <div class="two">
@@ -286,7 +386,7 @@ a.dl{text-decoration:none;text-align:center}
           <li>Keep It Green flashcards for your strongest lectures</li>
           <li>Reviewing your missed questions with you</li>
         </ul>
-        <p><b>More than 10 Reds on deck, or half a module Red?</b> Book a Learning Strategist appointment through Insight.</p>
+        <p><b>Half a module Red, or more than 10 Reds on deck?</b> Book a Learning Strategist appointment <a href="https://sgu-insight.symplicity.com/" target="_blank" rel="noopener" data-goatcounter-click="insight">through Insight</a>.</p>
         <div class="copy"><code id="email">razziz@sgu.edu</code><button type="button" id="copyEmail">Copy email</button></div>
       </div>
     </div>
@@ -301,6 +401,17 @@ a.dl{text-decoration:none;text-align:center}
 </div>
 
 <script>
+/* ===== TERM DATES: update these once each term =====
+   Use the format "YYYY-MM-DD", inside the quotation marks.
+   termStart:   first day of classes
+   finalsOpen:  the day the Finals section opens (about 4 weeks before finals)
+   Leave a date as "" if you don't know it yet. */
+const TERM = {
+  termStart:  "",
+  finalsOpen: ""
+};
+/* ==================================================== */
+
 const TOOLS = {
   modes:   {name:"PREP Study Modes", file:"files/PREP_Study_Modes.pdf", use:"Run Socratic, Run Mixed, Run Exam",
             desc:"One file, three modes. Upload it with your slides and type the mode you want."},
@@ -314,19 +425,13 @@ const TOOLS = {
             desc:"Upload this with your slides every time you make an episode."},
   clin:    {name:"Clinical Decisions Audio Framework", file:"files/Clinical_Decisions_Audio_Framework.pdf", use:"Yellow lectures, in NotebookLM",
             desc:"Audio review with a case after each learning outcome. It pauses so you can answer out loud."},
+  checkin: {name:"Lecture Check-In", file:"files/PREP_Lecture_Check-In_All_Terms.xlsx", use:"One Excel file for every term",
+            desc:"Rate every lecture as you go. Each term's tab shows your colors by module on the right."},
   cal:     {name:"PREP Calendar", file:"files/My_PREP_Calendar.pdf", use:"Finals planning",
-            desc:"Your Top 5 Reds, their repeat dates, and your three weeks on one page. Want a version you can type into? Email Dr. A for the Word file."},
+            desc:"Your Top 5 Reds, their repeat dates, and your last weeks on one page. Want a version you can type into? Email Dr. A for the Word file."},
   calex:   {name:"PREP Calendar: Jordan's example", file:"files/My_PREP_Calendar_EXAMPLE_Jordan.pdf", use:"Finals planning",
-            desc:"A filled-in calendar so you can see what yours should look like."},
-  checkin: {name:"Lecture Check-In", use:"Pinpoint, one file per term",
-            desc:"Rate every lecture this term in Excel. It builds your Top 5 Reds for you. Email Dr. A for your term's file.", term:true}
+            desc:"A filled-in calendar so you can see what yours should look like."}
 };
-const TERMS = [
-  ["Term 1","files/Term_1_Lecture_Check-In.xlsx"],["Term 2","files/Term_2_Lecture_Check-In.xlsx"],
-  ["Term 3","files/Term_3_Lecture_Check-In.xlsx"],["Term 4","files/Term_4_Lecture_Check-In.xlsx"],
-  ["Term 5","files/Term_5_Lecture_Check-In.xlsx"],["Term 5 Parallel","files/Term_5_Parallel_Course_Check-In.xlsx"],
-  ["Term 6","files/Term_6_Course_Check-In.xlsx"]
-];
 
 const SITUATIONS = [
   {id:"missed", label:"I missed class", chip:null,
@@ -344,18 +449,37 @@ const SITUATIONS = [
    why:"Your exam won't tell you which lecture a question comes from.",
    tools:[["modes","Upload 3 lectures and type Run Mixed: 12 shuffled questions with feedback on every option. Type More for another round."]]},
   {id:"exam", label:"My exam is coming", chip:null,
-   why:"Plan the weeks, then practice under exam conditions.",
-   tools:[["checkin","Rate every lecture and find your Top 5 Reds."],
-          ["cal","Put the four PREP steps on your calendar."],
+   why:"Find your Reds, then practice under exam conditions.",
+   tools:[["checkin","Rate every lecture in the module and find your Reds."],
           ["modes","Upload 4 or 5 lectures and type Run Exam: 40 questions in sets of 10, no feedback until the end."]]},
   {id:"know", label:"I know this lecture", chip:"green",
    why:"Prove it once, then spend your time on your Reds.",
    tools:[["modes","Close your notes and explain it for 60 seconds, then apply it to a case. Pass, and it stays Green. Keep it in your Run Mixed sets so it stays strong."]]}
 ];
 
+/* ----- term season ----- */
+function parseDate(s){ if(!s) return null; const d=new Date(s+"T00:00:00"); return isNaN(d) ? null : d; }
+const today = new Date(); today.setHours(0,0,0,0);
+const start = parseDate(TERM.termStart), opens = parseDate(TERM.finalsOpen);
+const finalsOpen = !!(opens && today >= opens);
+const firstWeeks = !!(start && today >= start && (today - start) / 864e5 < 14);
+const bannerText = document.getElementById("bannerText");
+if (finalsOpen) bannerText.textContent = "Finals are about 4 weeks out. Start PREP: Pinpoint your Reds and choose your Top 5.";
+else if (firstWeeks) bannerText.textContent = "Download your Lecture Check-In and start rating this week's lectures.";
 
+if (finalsOpen) {
+  document.getElementById("finalsLocked").hidden = true;
+  document.getElementById("finalsOpen").hidden = false;
+  // move Finals to the top, right under the quick links
+  const cards = document.getElementById("cards");
+  cards.after(document.getElementById("finals"));
+} else if (opens) {
+  document.getElementById("opensText").textContent =
+    "Opens " + opens.toLocaleDateString("en-US", {month:"long", day:"numeric"});
+}
+
+/* ----- chooser ----- */
 function chipHTML(c){ return c ? `<span class="chip c-${c}">${c[0].toUpperCase()+c.slice(1)}</span>` : ""; }
-
 function renderSituations(){
   const box = document.getElementById("situations");
   SITUATIONS.forEach((s,i)=>{
@@ -384,35 +508,29 @@ function select(id){
   try{ localStorage.setItem("lwda-sit", s.id); }catch(e){}
 }
 
-function renderFiles(){
-  const box = document.getElementById("files");
-  const groups = [
-    ["For any lecture", ["modes","feyn","snap"]],
-    ["Audio reviews (NotebookLM)", ["pod","podfw","clin"]],
-    ["For finals", ["checkin","cal","calex"]]
-  ];
-  groups.forEach(([title,keys])=>{
-    const h = document.createElement("h3"); h.className="group-title"; h.textContent=title; box.appendChild(h);
-    if(keys.length%2) {} // grid handles odd counts
-    keys.forEach(k=>{
-      const t=TOOLS[k];
-      const d=document.createElement("div"); d.className="file"; d.id="file-"+k;
-      let control;
-      if(t.term){
-        control = `<span class="dl" style="border-style:dashed;cursor:default" aria-hidden="true">By email</span>`;
-      } else {
-        control = `<a class="dl" href="${t.file}" download data-goatcounter-click="download-${k}" data-goatcounter-title="Download: ${t.name}">Download</a>`;
-      }
-      d.innerHTML = `<h3>${t.name}</h3>${control}<p>${t.desc}</p><span class="use">${t.use}</span>` +
-        "";
-      box.appendChild(d);
-    });
-  });
+/* ----- downloads ----- */
+function fileHTML(k){
+  const t=TOOLS[k];
+  return `<div class="file" id="file-${k}"><h3>${t.name}</h3>` +
+    `<a class="dl" href="${t.file}" download data-goatcounter-click="download-${k}" data-goatcounter-title="Download: ${t.name}">Download</a>` +
+    `<p>${t.desc}</p><span class="use">${t.use}</span></div>`;
 }
+function renderGroups(boxId, groups){
+  const box = document.getElementById(boxId);
+  box.innerHTML = groups.map(([title,keys]) =>
+    `<h3 class="group-title">${title}</h3>` + keys.map(fileHTML).join("")).join("");
+}
+renderGroups("files", [
+  ["Track your lectures", ["checkin"]],
+  ["For any lecture", ["modes","feyn","snap"]],
+  ["Audio reviews (NotebookLM)", ["pod","podfw","clin"]]
+]);
+renderGroups("finalsFiles", [["Finals planning", ["cal","calex"]]]);
 
 document.addEventListener("click",e=>{
   const j=e.target.closest("[data-jump]"); if(!j) return;
-  const el=document.getElementById("file-"+j.dataset.jump);
+  let el=document.getElementById("file-"+j.dataset.jump);
+  if(el && el.offsetParent===null) el=document.getElementById("finals");
   if(el){ e.preventDefault(); el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"center"}); }
 });
 document.getElementById("copyEmail").addEventListener("click",async e=>{
@@ -421,10 +539,9 @@ document.getElementById("copyEmail").addEventListener("click",async e=>{
   catch(err){ const r=document.createRange(); r.selectNodeContents(document.getElementById("email")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent="Selected. Press Ctrl+C"; }
 });
 
-renderSituations(); renderFiles();
-let start="lost"; try{ start = localStorage.getItem("lwda-sit") || "lost"; }catch(e){}
-select(start);
-
+renderSituations();
+let startSit="lost"; try{ startSit = localStorage.getItem("lwda-sit") || "lost"; }catch(e){}
+select(startSit);
 </script>
 <script data-goatcounter="https://learningwithdra.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
