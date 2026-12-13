@@ -156,13 +156,13 @@ a.dl{text-decoration:none;text-align:center}
 <header>
   <a href="index.html" class="brand" style="text-decoration:none">Learning with Dr. A<small>Study tools for SGU School of Veterinary Medicine students</small></a>
   <nav aria-label="Sections">
+    <a href="about.html" aria-current="page">About Dr. A</a>
+    <a href="index.html#home">Home</a>
     <a href="index.html#setup">Start of term</a>
     <a href="index.html#start">Every week</a>
     <a href="index.html#after-exam">After an exam</a>
     <a href="index.html#hard">When it gets hard</a>
     <a href="index.html#finals">Finals</a>
-    <a href="index.html#appointments">Appointments</a>
-    <a href="about.html" aria-current="page">About Dr. A</a>
   </nav>
 </header>
 
@@ -177,7 +177,18 @@ a.dl{text-decoration:none;text-align:center}
     <p class="role">NAVLE Board Review Strategist, SGU School of Veterinary Medicine</p>
     <p class="bio">I'm here to support your learning. I am a school psychologist and have spent my entire career building interventions to support students with learning and redesigning systems that support student success.</p>
     <p class="bio">I am excited to support you as you become a vet!</p>
-    <p class="bio" style="font-size:1rem">Want to work together? Book a Learning Strategist appointment through Insight, or email me at <a href="mailto:razziz@sgu.edu">razziz@sgu.edu</a>.</p>
+    <h2 style="margin:1.6rem 0 .8rem">Work with me</h2>
+    <div class="book">
+      <p>Some tools I only use in appointments, so we can fit them to you:</p>
+      <ul class="plain">
+        <li>Board-style question decks built from your lectures</li>
+        <li>The Note Grid for taking notes in class</li>
+        <li>Keep It Green flashcards for your strongest lectures</li>
+        <li>Reviewing your missed questions with you</li>
+      </ul>
+      <p><b>Half a module Red, or more than 10 Reds on deck?</b> Book a Learning Strategist appointment <a href="https://sgu-insight.symplicity.com/" target="_blank" rel="noopener" data-goatcounter-click="insight">through Insight</a>.</p>
+      <div class="copy"><code id="email">razziz@sgu.edu</code><button type="button" id="copyEmail">Copy email</button></div>
+    </div>
     <p><a href="index.html">Back to the study tools</a></p>
   </div>
 </main>
@@ -187,6 +198,13 @@ a.dl{text-decoration:none;text-align:center}
   <span>These tools support your learning. Connecting with faculty is always encouraged, and none of this replaces attending class.</span>
 </footer>
 </div>
+<script>
+document.getElementById("copyEmail").addEventListener("click",async e=>{
+  const btn=e.currentTarget;
+  try{ await navigator.clipboard.writeText("razziz@sgu.edu"); btn.textContent="Copied"; }
+  catch(err){ const r=document.createRange(); r.selectNodeContents(document.getElementById("email")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent="Selected. Press Ctrl+C"; }
+});
+</script>
 <script data-goatcounter="https://learningwithdra.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

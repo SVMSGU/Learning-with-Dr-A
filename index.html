@@ -189,20 +189,52 @@ ol.setup{margin:0 0 1.6rem;padding-left:1.3rem;display:grid;gap:.6rem;max-width:
   .moment:nth-child(-n+2){border-bottom:1px solid var(--rule)}
 }
 @media (max-width:440px){.hard{grid-template-columns:1fr}.moment{border-right:0;border-bottom:1px solid var(--rule)}.moment:last-child{border-bottom:0}}
+.prep-img{width:100%;height:auto;display:block;border-radius:6px;margin-bottom:1.4rem}
+/* mindset */
+.mindset{display:grid;grid-template-columns:minmax(0,1fr) 2.5rem minmax(0,1fr);gap:.6rem;align-items:stretch;margin-top:1.6rem}
+.ms{border:1px solid var(--rule);background:var(--paper);padding:1rem 1.1rem;border-top:5px solid var(--red)}
+.ms.growth{border-top-color:var(--green)}
+.ms-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem}
+.ms-head svg{width:2.6rem;height:2.6rem;flex:none}
+.ms.fixed h3{color:var(--red)} .ms.growth h3{color:var(--green)}
+.ms ul{margin:0;padding:0;list-style:none;display:grid;gap:.55rem}
+.ms li{padding:.45rem .6rem;font-style:italic}
+.ms.fixed li{background:var(--red-bg)} .ms.growth li{background:var(--green-bg)}
+.ms-arrow{display:grid;place-items:center}.ms-arrow svg{width:2.2rem}
+.ms-credit{font-size:.85rem;margin-top:.5rem}
+@media (max-width:760px){.mindset{grid-template-columns:1fr}.ms-arrow svg{transform:rotate(90deg)}}
+/* tabs */
+header .brand{text-decoration:none}
+nav a[aria-current="page"]{border-bottom-color:var(--navy);font-weight:700}
+.panel{min-height:50vh}
+.panel > section:last-child{border-bottom:0}
+.tab-head{display:grid;grid-template-columns:minmax(0,1fr) 11rem;gap:1.5rem;align-items:center;margin-bottom:1.4rem}
+.tab-head .sec-head{margin-bottom:0}
+.tab-head.solo{grid-template-columns:1fr;justify-items:end;margin-bottom:-1rem}
+.art svg{width:100%;height:auto;display:block}
+.tab-head.solo .art{width:9rem}
+.hero-art{width:9.5rem;margin-bottom:.6rem}
+.hero-art svg{width:100%;height:auto;display:block}
+@media (max-width:760px){
+  .tab-head{grid-template-columns:minmax(0,1fr) 6.5rem;gap:1rem}
+  .tab-head.solo{display:none}
+  .hero-art{width:7rem}
+  nav{gap:.3rem .9rem}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-  <div class="brand">Learning with Dr. A<small>Study tools for SGU School of Veterinary Medicine students</small></div>
-  <nav aria-label="Sections">
+  <a class="brand" href="#home">Learning with Dr. A<small>Study tools for SGU School of Veterinary Medicine students</small></a>
+  <nav aria-label="Sections" id="tabs">
+    <a href="about.html">About Dr. A</a>
+    <a href="#home">Home</a>
     <a href="#setup">Start of term</a>
     <a href="#start">Every week</a>
     <a href="#after-exam">After an exam</a>
     <a href="#hard">When it gets hard</a>
     <a href="#finals">Finals</a>
-    <a href="#appointments">Appointments</a>
-    <a href="about.html">About Dr. A</a>
   </nav>
 </header>
 
@@ -211,8 +243,21 @@ ol.setup{margin:0 0 1.6rem;padding-left:1.3rem;display:grid;gap:.6rem;max-width:
   <p id="bannerText">Rate this week's lectures, then review your Reds on days 1, 3 and 7.</p>
 </div>
 
+<main id="panels">
+<div class="panel" id="home">
 <div class="intro">
   <div>
+    <div class="hero-art"><svg viewBox="0 0 200 160" aria-hidden="true">
+  <rect x="30" y="112" width="140" height="22" rx="3" style="fill:var(--aqua)" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="40" y="90" width="120" height="22" rx="3" style="fill:var(--paper)" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="68" width="132" height="22" rx="3" style="fill:var(--aqua)" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="52" y1="79" x2="120" y2="79" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  <line x1="56" y1="101" x2="110" y2="101" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  <line x1="48" y1="123" x2="130" y2="123" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+  <g style="fill:var(--yellow)" stroke="var(--navy)" stroke-width="2.5">
+    <ellipse cx="100" cy="44" rx="13" ry="11"/><circle cx="80" cy="27" r="6"/><circle cx="93" cy="18" r="6"/>
+    <circle cx="108" cy="18" r="6"/><circle cx="121" cy="27" r="6"/></g>
+</svg></div>
     <h1>Hi, I'm Dr. A.</h1>
     <p>I'm Dr. Renae Azziz, NAVLE Board Review Strategist at SGU School of Veterinary Medicine. This is where I keep the study tools I share with students, from the first week of the term to finals.</p>
     <p>Everything here starts with one question: where are you with this lecture? Rate it, pick the tool that matches, and spend your time where it counts. None of these tools are required. Take what fits and leave the rest.</p>
@@ -225,21 +270,34 @@ ol.setup{margin:0 0 1.6rem;padding-left:1.3rem;display:grid;gap:.6rem;max-width:
     <p class="muted" style="font-size:.88rem">Not sure? Close your notes and explain it out loud for 60 seconds, then apply it to a case or scenario.</p>
   </aside>
 </div>
-
 <div class="checks two-up" id="cards" aria-label="Quick links">
-  <a class="check" href="files/PREP_Lecture_Check-In_All_Terms.xlsx" download data-goatcounter-click="card-track">
+  <a class="check" href="files/Lecture_Check-In_All_Terms.xlsx" download data-goatcounter-click="card-track">
     <span class="label">Track</span><h2>Track my lectures</h2>
     <p>One Excel file for every term. Rate each lecture as you go, and see your Reds by module.</p><span class="go">Download the Lecture Check-In</span></a>
   <a class="check" href="#start" data-goatcounter-click="card-plan">
     <span class="label">Plan</span><h2>Check my plan</h2>
     <p>Tell me where you are with a lecture. Get the tool that fits.</p><span class="go">Start here</span></a>
+  <a class="check" href="#finals" id="finalsCard" hidden data-goatcounter-click="card-finals">
+    <span class="label">Finals</span><h2>Start PREP</h2>
+    <p>Finals season is open. Pinpoint your Reds and plan your last four weeks.</p><span class="go">Open Finals</span></a>
 </div>
-
+</div>
+<div class="panel" id="p-setup" hidden>
 <section id="setup">
-  <div class="sec-head">
+  <div class="tab-head"><div class="sec-head">
     <span class="label">Start of term</span>
     <h2>Set up your term in 15 minutes</h2>
-  </div>
+  </div><div class="art"><svg viewBox="0 0 200 160" aria-hidden="true">
+  <rect x="40" y="28" width="120" height="112" rx="6" style="fill:var(--paper)" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="40" y="28" width="120" height="26" rx="6" style="fill:var(--aqua)" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="70" y1="18" x2="70" y2="38" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><line x1="130" y1="18" x2="130" y2="38" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
+   <rect x="54" y="66" width="22" height="18"/><rect x="89" y="66" width="22" height="18"/><rect x="124" y="66" width="22" height="18"/>
+   <rect x="54" y="96" width="22" height="18"/><rect x="89" y="96" width="22" height="18"/><rect x="124" y="96" width="22" height="18"/></g>
+  <path d="M58 75 l5 5 l9 -10" fill="none" stroke="var(--green)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M93 75 l5 5 l9 -10" fill="none" stroke="var(--green)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="135" cy="75" r="5" style="fill:var(--yellow)"/>
+</svg></div></div>
   <ol class="setup">
     <li><b>Download the Lecture Check-In.</b> Keep this one file for the whole program. Open your term's tab. Your modules are already listed.</li>
     <li><b>Add lectures as you go.</b> Each week, type that week's lecture titles and rate each one Green, Yellow or Red.</li>
@@ -248,24 +306,32 @@ ol.setup{margin:0 0 1.6rem;padding-left:1.3rem;display:grid;gap:.6rem;max-width:
   <h3 style="margin-bottom:.8rem">Your weekly rhythm</h3>
   <div class="rhythm">
     <div class="step"><span class="letter">1</span><h3>Learn</h3><p>Go to class. Take notes on what the lecturer stresses, not every word on the slide.</p></div>
-    <div class="step"><span class="letter">2</span><h3>Rate</h3><p>The same week, close your notes and rate each lecture in your Check-In. Be honest. A Red now is easier to fix than a surprise on exam day.</p></div>
+    <div class="step"><span class="letter">2</span><h3>Rate</h3><p>The same week, close your notes and rate each lecture in your Lecture Check-In. Be honest. A Red now is easier to fix than a surprise on exam day.</p></div>
     <div class="step"><span class="letter">3</span><h3>Review</h3><p>Brain Dump each Red from the learning objectives, check it, and fix only the gaps. Repeat on schedule:</p>
       <div class="days"><span>Day 1</span><span>Day 3</span><span>Day 7: Explain-It Test</span></div></div>
   </div>
 </section>
-
+</div>
+<div class="panel" id="p-week" hidden>
 <section id="start">
-  <div class="sec-head">
+  <div class="tab-head"><div class="sec-head">
     <span class="label">Every week</span>
     <h2>Where are you with this lecture?</h2>
     <p class="muted">Pick the line that sounds like you.</p>
-  </div>
+  </div><div class="art"><svg viewBox="0 0 200 160" aria-hidden="true">
+  <path d="M100 26 A54 54 0 1 1 46 80" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <path d="M46 80 l-9 -12 M46 80 l12 -8" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="4"/>
+  <circle cx="100" cy="26" r="15" style="fill:var(--red-bg)" stroke="var(--red)" stroke-width="3"/>
+  <circle cx="154" cy="80" r="15" style="fill:var(--amber-bg)" stroke="var(--amber)" stroke-width="3"/>
+  <circle cx="100" cy="134" r="15" style="fill:var(--green-bg)" stroke="var(--green)" stroke-width="3"/>
+  <g font-family="Source Sans 3, Segoe UI, sans-serif" font-weight="700" font-size="16" text-anchor="middle">
+   <text x="100" y="32" style="fill:var(--red)">1</text><text x="154" y="86" style="fill:var(--amber)">3</text><text x="100" y="140" style="fill:var(--green)">7</text></g>
+</svg></div></div>
   <div class="chooser">
     <div class="situations" role="tablist" aria-label="Where you are" id="situations"></div>
     <div class="answer" id="answer" role="tabpanel" aria-live="polite"></div>
   </div>
 </section>
-
 <section id="swaps">
   <div class="sec-head">
     <span class="label">Every week</span>
@@ -287,7 +353,6 @@ ol.setup{margin:0 0 1.6rem;padding-left:1.3rem;display:grid;gap:.6rem;max-width:
     </table>
   </div>
 </section>
-
 <section id="tools">
   <div class="sec-head">
     <span class="label">Every week</span>
@@ -297,42 +362,86 @@ ol.setup{margin:0 0 1.6rem;padding-left:1.3rem;display:grid;gap:.6rem;max-width:
   </div>
   <div class="files" id="files"></div>
 </section>
-
+<section id="ai-rules">
+      <div class="sec-head">
+        <span class="label">Using AI well</span>
+        <h2>Six ground rules</h2>
+      </div>
+      <ol class="rules">
+        <li>Upload your own lecture slides, and tell it to use only those.</li>
+        <li>Keep your notes closed. The point is to find out what you know.</li>
+        <li>Commit to an answer before you read the feedback.</li>
+        <li>Check anything it flags against your slides. AI makes mistakes.</li>
+        <li>Go to class. These tools support your learning. They don't replace your lecturers.</li>
+        <li>Use AI as a study tool only. Always cite any AI-generated content used in graded work.</li>
+      </ol>
+</section>
+</div>
+<div class="panel" id="p-after" hidden>
 <section id="after-exam">
-  <div class="sec-head">
+  <div class="tab-head"><div class="sec-head">
     <span class="label">After each modular exam</span>
     <h2>Turn your score into a plan</h2>
     <p>Your score tells you where you are. What you do in the next week decides what happens on the final.</p>
-  </div>
+  </div><div class="art"><svg viewBox="0 0 200 160" aria-hidden="true">
+  <rect x="52" y="24" width="96" height="124" rx="6" style="fill:var(--paper)" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="78" y="16" width="44" height="18" rx="4" style="fill:var(--aqua)" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M66 58 l6 6 l11 -12" fill="none" stroke="var(--green)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M67 84 l14 14 M81 84 l-14 14" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M66 118 l6 6 l11 -12" fill="none" stroke="var(--green)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"><line x1="94" y1="59" x2="134" y2="59"/><line x1="94" y1="91" x2="134" y2="91"/><line x1="94" y1="119" x2="128" y2="119"/></g>
+  <circle cx="150" cy="92" r="12" style="fill:var(--yellow)" stroke="var(--navy)" stroke-width="2.5"/>
+  <path d="M146 92 h8 M150 88 v8" stroke="var(--navy)" stroke-width="2.5" stroke-linecap="round"/>
+</svg></div></div>
   <div class="after">
     <div class="item"><span class="when">Within 2 days</span><h3>Sort your misses</h3><p>Write one line for each miss: didn't know it, misread it, or changed my answer. Didn't know it means review. Misread it means slow down. Changed my answer means trust your first read more.</p></div>
-    <div class="item"><span class="when">Within 2 days</span><h3>Update your Check-In</h3><p>Any lecture behind a "didn't know it" miss goes Red or Yellow, whatever you rated it before.</p></div>
-    <div class="item"><span class="when">That week</span><h3>Mix it up</h3><p>Pick 3 lectures: 1 new Red, 1 from your oldest module, 1 recent. Upload them with PREP Study Modes and type Run Mixed.</p></div>
+    <div class="item"><span class="when">Within 2 days</span><h3>Update your Lecture Check-In</h3><p>Any lecture behind a "didn't know it" miss goes Red or Yellow, whatever you rated it before.</p></div>
+    <div class="item"><span class="when">That week</span><h3>Mix it up</h3><p>Pick 3 lectures: 1 new Red, 1 from your oldest module, 1 recent. Upload them with the Study Mode Prompts and type Run Mixed.</p></div>
     <div class="item"><span class="when">Anytime</span><h3>Connect with a Learning Strategist</h3><p>Need support making a plan for your next exam? Book a Learning Strategist appointment <a href="https://sgu-insight.symplicity.com/" target="_blank" rel="noopener" data-goatcounter-click="insight">through Insight</a>.</p></div>
   </div>
 </section>
-
+</div>
+<div class="panel" id="p-hard" hidden>
 <section id="hard">
-  <div class="sec-head">
+  <div class="tab-head"><div class="sec-head">
     <span class="label">When it gets hard</span>
     <h2>What to tell yourself, and what to do next</h2>
     <p class="muted">Every student hits these moments. Here is one thing to say and one thing to do.</p>
-  </div>
+  </div><div class="art"><svg viewBox="0 0 200 160" aria-hidden="true">
+  <circle cx="150" cy="40" r="16" style="fill:var(--yellow)" stroke="var(--navy)" stroke-width="2.5"/>
+  <path d="M20 140 L80 62 L108 96 L130 72 L184 140 Z" style="fill:var(--aqua)" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M40 140 C70 126 64 110 92 104 C112 100 108 88 124 84" fill="none" stroke="var(--teal)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <path d="M124 84 v-22 l16 6 l-16 6" style="fill:var(--green)" stroke="var(--navy)" stroke-width="2.5" stroke-linejoin="round"/>
+</svg></div></div>
   <div class="hard">
-    <div class="moment"><h3>After you miss a question</h3><p class="say">"That shows me what to review next."</p><p class="do"><b>Then do</b>Write the miss in the Notes column of your Check-In.</p></div>
-    <div class="moment"><h3>After a low exam score</h3><p class="say">"This is information, not a verdict."</p><p class="do"><b>Then do</b>Book a Learning Strategist appointment <a href="https://sgu-insight.symplicity.com/" target="_blank" rel="noopener" data-goatcounter-click="insight">through Insight</a> to plan your next exam.</p></div>
-    <div class="moment"><h3>When you fall behind</h3><p class="say">"I only need my next five."</p><p class="do"><b>Then do</b>Pick five Reds. Not everything. Just five.</p></div>
-    <div class="moment"><h3>The night before an exam</h3><p class="say">"I've prepared for what I can control."</p><p class="do"><b>Then do</b>Review a few Greens, then sleep.</p></div>
+    <div class="moment"><h3>After you miss a question</h3><p class="say">"That shows me what to review next."</p><p class="do"><b>Then do</b>Write the miss in the Notes column of your Lecture Check-In.</p></div>
+    <div class="moment"><h3>After a low exam score</h3><p class="say">"This is information, not a verdict."</p><p class="do">Keep a growth mindset, not a fixed one. One score shows where you are right now.</p><p class="do"><b>Then do</b>Book a Learning Strategist appointment <a href="https://sgu-insight.symplicity.com/" target="_blank" rel="noopener" data-goatcounter-click="insight">through Insight</a> to plan your next exam.</p></div>
+    <div class="moment"><h3>When you fall behind</h3><p class="say">"Start with today, for today."</p><p class="do"><b>Then do</b>Make a plan to review the lectures you missed on the weekend.</p></div>
+    <div class="moment"><h3>The night before an exam</h3><p class="say">"I've prepared for what I can control."</p><p class="do"><b>Then do</b>Calm your test anxiety: breathe in for 4 counts and out for 6, for one minute. Write down what you are worried about, then set it aside. Review a few Greens, then sleep.</p></div>
   </div>
+  <div class="mindset" role="group" aria-label="Fixed mindset versus growth mindset">
+    <div class="ms fixed">
+      <div class="ms-head"><svg viewBox="0 0 60 60" aria-hidden="true"><rect x="12" y="22" width="36" height="28" rx="3" style="fill:var(--red-bg)" stroke="var(--red)" stroke-width="3"/><path d="M20 22 v-6 a10 10 0 0 1 20 0 v6" fill="none" stroke="var(--red)" stroke-width="3"/></svg><h3>Fixed mindset says</h3></div>
+      <ul><li>"I'm just not good at pharmacology."</li><li>"I failed, so I'm not cut out for this."</li><li>"If I have to work this hard, I must not be smart."</li><li>"Feedback means I did it wrong."</li><li>"Everyone else is ahead. Why try?"</li></ul>
+    </div>
+    <div class="ms-arrow" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 20 h26 M22 10 l10 10 l-10 10" fill="none" stroke="var(--navy)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="ms growth">
+      <div class="ms-head"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 52 V26" fill="none" stroke="var(--green)" stroke-width="3" stroke-linecap="round"/><path d="M30 34 C18 34 12 26 12 16 C24 16 30 22 30 34 Z" style="fill:var(--green-bg)" stroke="var(--green)" stroke-width="3" stroke-linejoin="round"/><path d="M30 28 C40 28 48 22 48 10 C36 10 30 18 30 28 Z" style="fill:var(--green-bg)" stroke="var(--green)" stroke-width="3" stroke-linejoin="round"/><path d="M18 52 h24" stroke="var(--navy)" stroke-width="3" stroke-linecap="round"/></svg><h3>Growth mindset says</h3></div>
+      <ul><li>"I'm not good at pharmacology yet."</li><li>"That score shows me what to fix next."</li><li>"Effort is how I get better."</li><li>"Feedback tells me what to do next."</li><li>"What can I learn from how they study?"</li></ul>
+    </div>
+  </div>
+  <p class="muted ms-credit">Based on Carol Dweck's research on mindset.</p>
   <p class="support">If stress is affecting your sleep, your health or your daily life, please don't wait. Book a Learning Strategist appointment, or reach out to SGU's wellness and counseling services.</p>
 </section>
-
+</div>
+<div class="panel" id="p-finals" hidden>
 <section id="finals">
   <div class="sec-head">
     <span class="label">Finals season</span>
-    <h2>The PREP plan</h2>
-    <p>Four steps for the last four weeks before a cumulative exam.</p>
+    <h2>Your last four weeks before finals</h2>
+    <p>Four steps, from finding your Reds to exam day.</p>
   </div>
+  <img class="prep-img" src="files/prep-plan.png" alt="The PREP Plan: P, Pinpoint: know where you stand, lecture by lecture. R, Rebuild: fix your weakest lectures first. E, Expand: mix it the way the exam does. P, Perform: practice under exam conditions, then rest." width="1400" height="644">
   <div class="locked" id="finalsLocked">
     <span class="opens" id="opensText">Opens about 4 weeks before finals</span>
     <p>PREP, the PREP Calendar, Exam Mode and the Grade Check will be here. Until then, keep rating your lectures and reviewing your Reds. That is the best finals prep there is.</p>
@@ -356,43 +465,8 @@ ol.setup{margin:0 0 1.6rem;padding-left:1.3rem;display:grid;gap:.6rem;max-width:
       <p>Enter your modular exam scores. See what you need on the final to pass.</p><span class="go">Open the Grade Check</span></a>
   </div>
 </section>
-
-<section id="appointments">
-  <div class="two">
-    <div>
-      <div class="sec-head">
-        <span class="label">Using AI well</span>
-        <h2>Six ground rules</h2>
-      </div>
-      <ol class="rules">
-        <li>Upload your own lecture slides, and tell it to use only those.</li>
-        <li>Keep your notes closed. The point is to find out what you know.</li>
-        <li>Commit to an answer before you read the feedback.</li>
-        <li>Check anything it flags against your slides. AI makes mistakes.</li>
-        <li>Go to class. These tools support your learning. They don't replace your lecturers.</li>
-        <li>Use AI as a study tool only. Always cite any AI-generated content used in graded work.</li>
-      </ol>
-    </div>
-    <div>
-      <div class="sec-head">
-        <span class="label">One-on-one</span>
-        <h2>Work with me</h2>
-      </div>
-      <div class="book">
-        <p>Some tools I only use in appointments, so we can fit them to you:</p>
-        <ul class="plain">
-          <li>Board-style question decks built from your lectures</li>
-          <li>The Note Grid for taking notes in class</li>
-          <li>Keep It Green flashcards for your strongest lectures</li>
-          <li>Reviewing your missed questions with you</li>
-        </ul>
-        <p><b>Half a module Red, or more than 10 Reds on deck?</b> Book a Learning Strategist appointment <a href="https://sgu-insight.symplicity.com/" target="_blank" rel="noopener" data-goatcounter-click="insight">through Insight</a>.</p>
-        <div class="copy"><code id="email">razziz@sgu.edu</code><button type="button" id="copyEmail">Copy email</button></div>
-      </div>
-    </div>
-  </div>
-</section>
-
+</div>
+</main>
 <footer>
   <span><b>Study tool only. Always cite any AI-generated content used in graded work.</b></span>
   <span>Study tools by Dr. Renae Azziz, NAVLE Board Review Strategist, SGU School of Veterinary Medicine</span>
@@ -413,7 +487,7 @@ const TERM = {
 /* ==================================================== */
 
 const TOOLS = {
-  modes:   {name:"PREP Study Modes", file:"files/PREP_Study_Modes.pdf", use:"Run Socratic, Run Mixed, Run Exam",
+  modes:   {name:"Study Mode Prompts", file:"files/Study_Mode_Prompts.pdf", use:"Run Socratic, Run Mixed, Run Exam",
             desc:"One file, three modes. Upload it with your slides and type the mode you want."},
   feyn:    {name:"Feynman Review", file:"files/Feynman_Review_Prompt.pdf", use:"Yellow lectures",
             desc:"You explain the concept. The AI asks \"why?\" wherever you're vague and checks you against your slides."},
@@ -425,7 +499,7 @@ const TOOLS = {
             desc:"Upload this with your slides every time you make an episode."},
   clin:    {name:"Clinical Decisions Audio Framework", file:"files/Clinical_Decisions_Audio_Framework.pdf", use:"Yellow lectures, in NotebookLM",
             desc:"Audio review with a case after each learning outcome. It pauses so you can answer out loud."},
-  checkin: {name:"Lecture Check-In", file:"files/PREP_Lecture_Check-In_All_Terms.xlsx", use:"One Excel file for every term",
+  checkin: {name:"Lecture Check-In", file:"files/Lecture_Check-In_All_Terms.xlsx", use:"One Excel file for every term",
             desc:"Rate every lecture as you go. Each term's tab shows your colors by module on the right."},
   cal:     {name:"PREP Calendar", file:"files/My_PREP_Calendar.pdf", use:"Finals planning",
             desc:"Your Top 5 Reds, their repeat dates, and your last weeks on one page. Want a version you can type into? Email Dr. A for the Word file."},
@@ -470,9 +544,8 @@ else if (firstWeeks) bannerText.textContent = "Download your Lecture Check-In an
 if (finalsOpen) {
   document.getElementById("finalsLocked").hidden = true;
   document.getElementById("finalsOpen").hidden = false;
-  // move Finals to the top, right under the quick links
-  const cards = document.getElementById("cards");
-  cards.after(document.getElementById("finals"));
+  document.getElementById("finalsCard").hidden = false;
+  document.getElementById("cards").classList.remove("two-up");
 } else if (opens) {
   document.getElementById("opensText").textContent =
     "Opens " + opens.toLocaleDateString("en-US", {month:"long", day:"numeric"});
@@ -530,14 +603,33 @@ renderGroups("finalsFiles", [["Finals planning", ["cal","calex"]]]);
 document.addEventListener("click",e=>{
   const j=e.target.closest("[data-jump]"); if(!j) return;
   let el=document.getElementById("file-"+j.dataset.jump);
-  if(el && el.offsetParent===null) el=document.getElementById("finals");
-  if(el){ e.preventDefault(); el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"center"}); }
+  if(el && !document.getElementById("finalsOpen").contains(el)===false && document.getElementById("finalsOpen").hidden) el=null;
+  e.preventDefault();
+  if(!el){ location.hash="#finals"; return; }
+  const p=el.closest(".panel"); if(p && p.hidden){ history.pushState(null,"","#"+(p.querySelector("section")||p).id); show("#"+(p.querySelector("section")||p).id); }
+  el.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"center"});
 });
-document.getElementById("copyEmail").addEventListener("click",async e=>{
-  const btn=e.currentTarget;
-  try{ await navigator.clipboard.writeText("razziz@sgu.edu"); btn.textContent="Copied"; }
-  catch(err){ const r=document.createRange(); r.selectNodeContents(document.getElementById("email")); const s=getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent="Selected. Press Ctrl+C"; }
-});
+
+
+/* ----- tabs ----- */
+const panels = [...document.querySelectorAll(".panel")];
+const navLinks = [...document.querySelectorAll("#tabs a[href^='#']")];
+function show(hash, focusTarget){
+  let target = hash ? document.getElementById(hash.replace("#","")) : null;
+  let panel = target ? (target.classList.contains("panel") ? target : target.closest(".panel")) : null;
+  if (!panel) { panel = document.getElementById("home"); target = panel; }
+  panels.forEach(p => p.hidden = (p !== panel));
+  navLinks.forEach(a => {
+    const t = document.getElementById(a.getAttribute("href").slice(1));
+    const on = t && (t === panel || t.closest(".panel") === panel);
+    if (on) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+  });
+  const first = panel.querySelector("section, .intro");
+  if (!target || target === panel || target === first) window.scrollTo(0,0);
+  else target.scrollIntoView({block:"start"});
+}
+window.addEventListener("hashchange", () => show(location.hash));
+show(location.hash);
 
 renderSituations();
 let startSit="lost"; try{ startSit = localStorage.getItem("lwda-sit") || "lost"; }catch(e){}
